@@ -1,6 +1,6 @@
 # TraPla — Privacy Policy
 
-**Effective date:** 2026-11-08
+**Effective date:** 2026-11-26
 **App:** TraPla for Android (`com.miguelarango.training_app_mobile`) and the
 TraPla web app at <https://maarango.github.io/trapla-docs/app/>
 **Developer:** Miguel Arango
@@ -33,9 +33,7 @@ data. The server is hosted in the European Union.
 What is stored on the server:
 
 - **Your account:** email address, a securely hashed password (TraPla never
-  sees or stores it in readable form), an account ID, and sign-in times. If
-  you sign in with Google, Google shares your email address and name with
-  the account service.
+  sees or stores it in readable form), an account ID, and sign-in times.
 - **Activities:** date, sport, distance, duration, calories, average and
   maximum heart rate, pace, power, elevation gain, and treadmill incline.
   This includes activities from Garmin Connect, and activities you
@@ -73,6 +71,12 @@ The providers process this data under their API terms, which do not allow
 them to use it to train their models. They may keep it for a limited time
 for abuse and safety monitoring. TraPla does not store your requests on any
 server of its own.
+
+**In the web app**, the AI coach works only with your own Gemini or
+Anthropic API key. The key is stored in your browser, is sent only to the
+provider it belongs to together with your requests, and never reaches
+TraPla. Usage is billed to that key. Signing out, or another account signing
+in on the same browser, removes it.
 
 **Voice input:** the microphone button in the coach chat uses your phone's
 built-in speech recognition. Depending on your phone's settings, the speech
