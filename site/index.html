@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; img-src 'self' data:; connect-src 'self' https://*.supabase.co; base-uri 'none'; form-action 'self'">
+  <title>TraPla: training plans</title>
+  <meta name="description" content="TraPla is a training tracker with Garmin Connect and Health Connect sync, adaptive multi-week plans and a web app. Email the developer to test the Android app.">
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="brand">
+      <img src="icon.png" alt="" width="40" height="40">
+      <span>TraPla</span>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h1>Training plans that adapt as you train.</h1>
+        <p class="lead">Track your training from Garmin Connect and Health Connect, and follow multi-week plans that adjust along the way.</p>
+        <p class="hero-action"><a class="button" href="#tester-panel">Test it on Android</a></p>
+      </div>
+      <img class="screen" src="img/plan.webp" width="540" height="1050" alt="TraPla's plan screen, showing weekly distance and climbing targets for each week of a training plan.">
+    </section>
+
+    <section class="features" aria-labelledby="features-title">
+      <h2 id="features-title">What TraPla does</h2>
+      <ul class="feature-grid">
+        <li><h3>Multi-week plans</h3><p>Build a plan for running, cycling or trail running, with strength sessions and recovery weeks.</p></li>
+        <li><h3>Plan against reality</h3><p>See each week's planned and actual distance side by side, including climbing for trail plans.</p></li>
+        <li><h3>Your activities in one place</h3><p>Connect Garmin Connect directly, or use Health Connect to bring in workouts from other apps.</p></li>
+        <li><h3>Fitness and readiness</h3><p>Follow your fitness over time and get a daily readiness score from your sleep and heart rate data.</p></li>
+        <li><h3>Optional AI coach</h3><p>Ask AI to build a plan or adjust the remaining weeks, based on your recent training. In the web app it uses your own Claude or Gemini key.</p></li>
+        <li><h3>Workouts for your Garmin</h3><p>Export a planned workout as a FIT file to load onto your watch from a computer.</p></li>
+      </ul>
+    </section>
+
+    <section class="showcase">
+      <img class="screen" src="img/summary.webp" width="540" height="810" loading="lazy" alt="TraPla's summary screen, showing this week's training by sport and a chart of the last 12 weeks.">
+      <div>
+        <h2>On your phone, and in your browser if you want</h2>
+        <p class="muted">The Android app works without an account, and then your data stays on your phone. Create a free account to sync your activities, plans and profile with the <a href="https://maarango.github.io/trapla-docs/app/">TraPla web app</a>.</p>
+        <p class="muted">Other data only leaves your phone for the services you choose to use, such as Garmin Connect or the AI coach. TraPla has no ads and no analytics.</p>
+        <p class="muted">It's available in English and Spanish.</p>
+      </div>
+    </section>
+
+    <section class="panel" id="tester-panel">
+      <h2>Test TraPla on Android</h2>
+      <p class="muted">TraPla is in internal testing, and places are limited.</p>
+      <ol class="steps">
+        <li><strong>Email the developer.</strong> Include the Google account you use on your Android phone, because Google Play only lets listed accounts install the app.</li>
+        <li><strong>Get your install link.</strong> You'll get a reply once you've been added.</li>
+        <li><strong>Install from Google Play.</strong> Open the link on your phone and accept the invitation. Google Play may label TraPla "unreviewed", which is normal for an internal test build.</li>
+      </ol>
+      <div id="tester-contact" hidden>
+        <a class="button" id="tester-mailto">Email the developer</a>
+        <p class="hint">No email app? Write to <strong id="tester-address"></strong></p>
+      </div>
+      <p class="message error" id="tester-unavailable" hidden>Tester requests aren't open yet. Please check back soon.</p>
+    </section>
+
+    <section class="panel" id="auth-panel" hidden>
+      <h2 id="auth-title">Create your account</h2>
+      <p class="muted">An account lets you use TraPla in your browser and sync it with the Android app. You don't need one to test the Android app.</p>
+      <form id="auth-form">
+        <label for="auth-email">Email</label>
+        <input id="auth-email" type="email" autocomplete="email" required>
+        <div id="password-field">
+          <label for="auth-password">Password</label>
+          <input id="auth-password" type="password" autocomplete="new-password" minlength="10" required>
+          <p class="hint" id="password-hint">At least 10 characters.</p>
+        </div>
+        <button class="button" id="auth-submit" type="submit">Create account</button>
+      </form>
+      <p class="links">
+        <button class="link" id="auth-switch" type="button">I already have an account</button>
+        <button class="link" id="auth-forgot" type="button" hidden>Forgot password?</button>
+      </p>
+      <p class="message" id="auth-message" role="status"></p>
+    </section>
+
+    <section class="panel" id="recovery-panel" hidden>
+      <h2>Choose a new password</h2>
+      <form id="recovery-form">
+        <label for="recovery-password">New password</label>
+        <input id="recovery-password" type="password" autocomplete="new-password" minlength="10" required>
+        <p class="hint">At least 10 characters.</p>
+        <button class="button" type="submit">Save password</button>
+      </form>
+      <p class="message" id="recovery-message" role="status"></p>
+    </section>
+
+    <section class="panel account" id="account-panel" hidden>
+      <p class="muted">Signed in as <strong id="account-email"></strong>. <a href="https://maarango.github.io/trapla-docs/app/">Open the TraPla web app</a> to see your training.</p>
+      <p class="links">
+        <button class="link" id="sign-out" type="button">Sign out</button>
+        <button class="link danger" id="delete-account" type="button">Delete my account</button>
+      </p>
+      <p class="message" id="account-message" role="status"></p>
+    </section>
+
+    <footer class="footer">
+      <a href="privacy.html">Privacy notice</a>
+      <p>TraPla isn't affiliated with or endorsed by Garmin or Google. It's for general fitness tracking and isn't medical advice.</p>
+    </footer>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
